@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a43">
+  <title>Med With Dr SMC | Online Examination</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Med With Dr SMC home">
+        <span class="brand-mark">+</span>
+        <span><b>MED WITH DR SMC</b><small>LEARN · PRACTICE · ASSESS</small></span>
+      </a>
+      <div class="top-actions">
+        <span id="connection-state" class="connection"><i></i> Connecting</span>
+        <button id="logout-btn" class="btn btn-outline hidden">Sign out</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="auth-view" class="auth-layout">
+        <div class="hero-panel">
+          <span class="eyebrow">MEDICAL LEARNING & ASSESSMENT</span>
+          <h1>Build knowledge.<br><em>Prove your progress.</em></h1>
+          <p>A focused space for medical students to practise subject-wise MCQs and review their performance.</p>
+          <div class="hero-points">
+            <span>✓ Subject-wise practice</span><span>✓ Timed assessments</span><span>✓ Instant score reports</span>
+          </div>
+          <div class="hero-note">MED WITH DR SMC <span>·</span> Your learning companion</div>
+        </div>
+        <div class="auth-card">
+          <div class="auth-tabs">
+            <button class="tab active" data-auth-tab="login">Sign in</button>
+            <button class="tab" data-auth-tab="register">Create account</button>
+          </div>
+          <div id="login-panel">
+            <h2>Welcome back</h2><p class="muted">Sign in to continue to your learning dashboard.</p>
+            <form id="login-form" class="form-stack">
+              <label>Email address<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+              <label>Password<input name="password" type="password" autocomplete="current-password" required placeholder="Your password"></label>
+              <button class="btn btn-primary full" type="submit">Sign in <span>→</span></button>
+            </form>
+          </div>
+          <div id="register-panel" class="hidden">
+            <h2>Create your account</h2><p class="muted">Student accounts are created with student access.</p>
+            <form id="register-form" class="form-stack">
+              <label>Full name<input name="name" required maxlength="70" placeholder="Your full name"></label>
+              <label>Email address<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+              <label>Password<input name="password" type="password" minlength="6" autocomplete="new-password" required placeholder="At least 6 characters"></label>
+              <button class="btn btn-primary full" type="submit">Create student account <span>→</span></button>
+            </form>
+          </div>
+          <p id="auth-message" class="message" role="status"></p>
+          <p class="fine-print">Teacher access is assigned by the site owner. Do not share your password.</p>
+        </div>
+      </section>
+
+      <section id="dashboard-view" class="hidden">
+        <div class="welcome-row">
+          <div><span class="eyebrow" id="role-label">STUDENT PORTAL</span><h1 id="welcome-title">Welcome back</h1><p class="muted" id="welcome-subtitle">Choose a subject and keep learning.</p></div>
+          <div class="avatar" id="user-avatar">S</div>
+        </div>
+        <div id="teacher-tools" class="hidden">
+          <div class="section-heading"><div><span class="eyebrow">CONTROL CENTRE</span><h2>Teacher dashboard</h2></div><span class="pill pill-teal">ADMIN ACCESS</span></div>
+          <div class="stats-grid">
+            <article class="stat-card"><span>Subjects</span><strong id="stat-subjects">0</strong><small>In your portal</small></article>
+            <article class="stat-card"><span>Tests</span><strong id="stat-tests">0</strong><small>Created assessments</small></article>
+            <article class="stat-card"><span>Submissions</span><strong id="stat-results">0</strong><small>Student attempts</small></article>
+          </div>
+          <div class="admin-grid">
+            <article class="panel">
+              <div class="panel-title"><div><span class="icon-tile">＋</span><div><h3>Add a subject</h3><p>Organise tests by MBBS subject.</p></div></div></div>
+              <form id="subject-form" class="form-stack compact">
+                <label>Subject name<input name="name" required placeholder="e.g. Anatomy"></label>
+                <label>Short description<input name="description" placeholder="e.g. Upper limb, thorax and more"></label>
+                <button class="btn btn-primary" type="submit">Add subject</button>
+              </form>
+              <div id="subject-admin-list" class="mini-list"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-title"><div><span class="icon-tile">✎</span><div><h3>Create a test</h3><p>Add questions and set the time limit.</p></div></div></div>
+              <form id="test-form" class="form-stack compact">
+                <label>Test title<input name="title" required placeholder="e.g. Cell Biology – Test 01"></label>
+                <label>Subject<select name="subjectId" id="test-subject" required><option value="">Add a subject first</option></select></label>
+                <label>Duration in minutes<input name="duration" type="number" min="1" max="240" value="20" required></label>
+                <label>Instructions<input name="instructions" placeholder="Choose the one best answer."></label>
+                <div id="question-builder" class="question-builder"></div>
+                <button id="add-question-btn" class="btn btn-soft" type="button">＋ Add MCQ</button>
+                <label class="check-row"><input name="published" type="checkbox"> Publish test for students</label>
+                <button class="btn btn-primary" type="submit">Save test</button>
+              </form>
+            </article>
+          </div>
+          <article class="panel results-panel">
+            <div class="panel-title"><div><div><h3>Student submissions</h3><p>Review attempts and scores.</p></div></div><button id="refresh-results" class="btn btn-soft btn-small">Refresh</button></div>
+            <div id="teacher-results" class="table-wrap"><p class="muted">No submissions yet.</p></div>
+          </article>
+        </div>
+
+        <div class="section-heading student-heading"><div><span class="eyebrow">YOUR LEARNING SPACE</span><h2>Available tests</h2></div><span class="pill">PRACTICE AT YOUR PACE</span></div>
+        <div id="student-subjects" class="subject-strip"></div>
+        <div id="tests-list" class="test-grid"><div class="empty-state">Loading available tests…</div></div>
+        <div class="section-heading history-heading"><div><span class="eyebrow">YOUR PROGRESS</span><h2>My recent results</h2></div></div>
+        <div id="my-results" class="panel"><p class="muted">Your completed tests will appear here.</p></div>
+      </section>
+
+      <section id="exam-view" class="hidden">
+        <div class="exam-top"><button id="back-dashboard" class="btn btn-soft btn-small">← Dashboard</button><span class="pill" id="exam-subject">SUBJECT</span></div>
+        <div class="exam-heading"><div><span class="eyebrow">ONLINE ASSESSMENT</span><h1 id="exam-title">Test title</h1><p id="exam-instructions" class="muted"></p></div><div class="timer-card"><small>TIME REMAINING</small><strong id="timer">20:00</strong></div></div>
+        <div id="exam-questions" class="exam-questions"></div>
+        <div class="submit-row"><span class="muted" id="answered-count">0 answered</span><button id="submit-exam" class="btn btn-primary">Submit examination →</button></div>
+      </section>
+
+      <section id="result-view" class="hidden">
+        <div class="result-card">
+          <div class="result-symbol">✓</div><span class="eyebrow">ASSESSMENT COMPLETED</span><h1 id="result-title">Your result</h1>
+          <div class="score" id="result-score">0%</div><p id="result-summary" class="muted"></p>
+          <div class="result-breakdown"><div><strong id="correct-count">0</strong><span>Correct</span></div><div><strong id="wrong-count">0</strong><span>Incorrect / blank</span></div><div><strong id="total-count">0</strong><span>Total questions</span></div></div>
+          <button id="result-dashboard" class="btn btn-primary">Back to dashboard</button>
+        </div>
+        <div id="answer-review" class="panel review-panel"></div>
+      </section>
+    </main>
+    <footer><span>© <span id="year"></span> Med With Dr SMC</span><span>LEARN · PRACTICE · ASSESS</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
